@@ -138,5 +138,60 @@ module.exports = function(db) {
     res.json({ screenshots });
   });
 
+  // 打卡统计（本月天数 + 连续天数）
+  router.get('/stats', (req, res) => {
+    if (!req.user) return res.status(401).json({ error: '未登录' });
+
+    const today = localDate();
+    const monthStart = today.slice(0, 7) + '-01';
+
+    const monthCount = db.prepare(
+      'SELECT COUNT(*) as count FROM checkins WHERE user_id = ? AND date >= ? AND date <= ?'
+    ).get(req.user.id, monthStart, today).count;
+
+    const totalCount = db.prepare(
+      'SELECT COUNT(*) as count FROM checkins WHERE user_id = ?'
+    ).get(req.user.id).count;
+
+    // 计算连续打卡天数
+    const dates = db.prepare(
+      'SELECT date FROM checkins WHERE user_id = ? ORDER BY date DESC LIMIT 365'
+    ).all(req.user.id).map(r => r.date);
+
+    let streak = 0;
+    let checkDate = new Date(today + 'T00:00:00+08:00');
+    for (let i = 0; i < 365; i++) {
+      const dateStr = checkDate.toISOString().split('T')[0];
+      if (dates.includes(dateStr)) {
+        streak++;
+      } else if (i > 0) {
+        break;
+      }
+      checkDate.setDate(checkDate.getDate() - 1);
+    }
+
+    res.json({ month_count: monthCount, total_count: totalCount, streak });
+  });
+
+  // 删除截图
+  router.delete('/screenshot/:id', (req, res) => {
+    if (!req.user) return res.status(401).json({ error: '未登录' });
+    const today = localDate();
+    const screenshot = db.prepare(
+      'SELECT * FROM screenshots WHERE id = ? AND user_id = ? AND date = ?'
+    ).get(Number(req.params.id), req.user.id, today);
+
+    if (!screenshot) return res.status(404).json({ error: '截图不存在或无权删除' });
+
+    db.prepare('DELETE FROM screenshots WHERE id = ?').run(screenshot.id);
+
+    // 删除文件
+    const fs = require('fs');
+    const filePath = path.join(__dirname, '..', 'uploads', screenshot.filename);
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+
+    res.json({ message: '删除成功' });
+  });
+
   return router;
 };

@@ -40,6 +40,23 @@ module.exports = function(db) {
     res.json({ user: req.user });
   });
 
+  // 修改密码
+  router.post('/change-password', (req, res) => {
+    if (!req.user) return res.status(401).json({ error: '未登录' });
+    const { old_password, new_password } = req.body;
+    if (!old_password || !new_password) return res.status(400).json({ error: '请输入旧密码和新密码' });
+    if (new_password.length < 6) return res.status(400).json({ error: '新密码至少6位' });
+
+    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.user.id);
+    if (!bcrypt.compareSync(old_password, user.password)) {
+      return res.status(400).json({ error: '旧密码错误' });
+    }
+
+    const hash = bcrypt.hashSync(new_password, 10);
+    db.prepare('UPDATE users SET password = ? WHERE id = ?').run(hash, req.user.id);
+    res.json({ message: '密码修改成功' });
+  });
+
   return router;
 };
 

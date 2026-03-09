@@ -31,6 +31,7 @@ api.interceptors.response.use(
 export const authAPI = {
   login: (username, password) => api.post('/auth/login', { username, password }),
   getMe: () => api.get('/auth/me'),
+  changePassword: (old_password, new_password) => api.post('/auth/change-password', { old_password, new_password }),
 };
 
 // Checkin API
@@ -43,11 +44,15 @@ export const checkinAPI = {
   getToday: () => api.get('/checkin/today'),
   getHistory: (page = 1) => api.get(`/checkin/history?page=${page}`),
   getScreenshots: (date) => api.get(`/checkin/screenshots/${date}`),
+  getStats: () => api.get('/checkin/stats'),
+  deleteScreenshot: (id) => api.delete(`/checkin/screenshot/${id}`),
 };
 
 // Admin API
 export const adminAPI = {
   getEmployees: () => api.get('/admin/employees'),
+  addEmployee: (data) => api.post('/admin/employees', data),
+  deleteEmployee: (id) => api.delete(`/admin/employees/${id}`),
   getRecords: (params) => api.get('/admin/records', { params }),
   getScreenshots: (checkinId) => api.get(`/admin/screenshots/${checkinId}`),
   getDailySummary: (date) => api.get('/admin/daily-summary', { params: { date } }),

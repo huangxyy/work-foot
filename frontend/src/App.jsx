@@ -4,6 +4,7 @@ import LoginPage from './pages/LoginPage'
 import CheckinPage from './pages/CheckinPage'
 import HistoryPage from './pages/HistoryPage'
 import AdminPage from './pages/AdminPage'
+import ProfilePage from './pages/ProfilePage'
 import Layout from './components/Layout'
 
 function PrivateRoute({ children }) {
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="checkin" element={<CheckinPage />} />
           <Route path="history" element={<HistoryPage />} />
           <Route path="admin" element={<AdminRoute><AdminPage /></AdminRoute>} />
+          <Route path="profile" element={<ProfilePage />} />
         </Route>
       </Routes>
     </BrowserRouter>

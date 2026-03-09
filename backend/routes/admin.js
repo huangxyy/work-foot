@@ -1,4 +1,5 @@
 const express = require('express');
+const bcrypt = require('bcryptjs');
 const router = express.Router();
 
 module.exports = function(db) {
@@ -60,6 +61,34 @@ module.exports = function(db) {
       'SELECT s.*, u.name as user_name FROM screenshots s JOIN users u ON s.user_id = u.id WHERE s.checkin_id = ? ORDER BY s.upload_time ASC'
     ).all(Number(req.params.checkinId));
     res.json({ screenshots });
+  });
+
+  // 添加员工
+  router.post('/employees', (req, res) => {
+    const { username, name, password, phone } = req.body;
+    if (!username || !name) return res.status(400).json({ error: '用户名和姓名必填' });
+
+    const existing = db.prepare('SELECT id FROM users WHERE username = ?').get(username);
+    if (existing) return res.status(400).json({ error: '用户名已存在' });
+
+    const hash = bcrypt.hashSync(password || '123456', 10);
+    const result = db.prepare(
+      'INSERT INTO users (username, password, name, role, phone) VALUES (?, ?, ?, ?, ?)'
+    ).run(username, hash, name, 'employee', phone || '');
+
+    res.json({ message: '添加成功', id: result.lastInsertRowid });
+  });
+
+  // 删除员工
+  router.delete('/employees/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const user = db.prepare('SELECT * FROM users WHERE id = ? AND role = ?').get(id, 'employee');
+    if (!user) return res.status(404).json({ error: '员工不存在' });
+
+    db.prepare('DELETE FROM screenshots WHERE user_id = ?').run(id);
+    db.prepare('DELETE FROM checkins WHERE user_id = ?').run(id);
+    db.prepare('DELETE FROM users WHERE id = ?').run(id);
+    res.json({ message: '删除成功' });
   });
 
   // 获取某日的打卡概览

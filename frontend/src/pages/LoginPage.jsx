@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { authAPI } from '../api'
-import { LogIn, User, Lock } from 'lucide-react'
+import { LogIn, User, Lock, ClipboardCheck } from 'lucide-react'
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -28,34 +28,47 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 flex items-center justify-center p-4">
-      <div className="w-full max-w-sm">
-        {/* Logo 区域 */}
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <ClipboardIcon />
+    <div className="min-h-screen flex items-center justify-center p-5 relative overflow-hidden"
+      style={{ background: 'linear-gradient(135deg, #4F6AF6 0%, #3D54D9 50%, #2D3A8C 100%)' }}>
+      {/* Background decoration */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/5" />
+        <div className="absolute top-1/3 -left-16 w-48 h-48 rounded-full bg-white/5" />
+        <div className="absolute -bottom-10 right-1/4 w-56 h-56 rounded-full bg-white/5" />
+      </div>
+
+      <div className="w-full max-w-sm relative z-10 animate-slide-up">
+        {/* Logo */}
+        <div className="text-center mb-10">
+          <div className="w-[72px] h-[72px] bg-white/15 backdrop-blur-md rounded-3xl flex items-center justify-center mx-auto mb-5 shadow-lg shadow-black/10"
+            style={{ border: '1px solid rgba(255,255,255,0.2)' }}>
+            <ClipboardCheck size={32} className="text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-white">每日打卡</h1>
-          <p className="text-blue-100 text-sm mt-1">任务截图收集系统</p>
+          <h1 className="text-[26px] font-bold text-white tracking-wider">每日打卡</h1>
+          <p className="text-white/60 text-sm mt-1.5 font-light">任务截图收集系统</p>
         </div>
 
-        {/* 登录卡片 */}
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-xl p-6 space-y-5">
+        {/* Form card */}
+        <form onSubmit={handleSubmit}
+          className="bg-white rounded-3xl p-7 space-y-5"
+          style={{ boxShadow: '0 20px 60px rgba(0,0,0,0.15)' }}>
+
           {error && (
-            <div className="bg-red-50 text-red-600 text-sm px-4 py-3 rounded-xl">
+            <div className="bg-red-50 text-red-600 text-sm px-4 py-3 rounded-2xl flex items-center gap-2 animate-slide-up">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-500 flex-shrink-0" />
               {error}
             </div>
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-600 mb-1.5">用户名</label>
+            <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">用户名</label>
             <div className="relative">
-              <User size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm"
+                className="w-full pl-10 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent transition-all text-sm"
                 placeholder="请输入用户名"
                 required
               />
@@ -63,14 +76,14 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-600 mb-1.5">密码</label>
+            <label className="block text-xs font-semibold text-slate-500 mb-2 uppercase tracking-wider">密码</label>
             <div className="relative">
-              <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-sm"
+                className="w-full pl-10 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent transition-all text-sm"
                 placeholder="请输入密码"
                 required
               />
@@ -80,33 +93,25 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white rounded-xl font-medium text-sm transition-colors flex items-center justify-center gap-2"
+            className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-all flex items-center justify-center gap-2 text-white active:scale-[0.98]"
+            style={{ background: loading ? '#93a3f8' : 'linear-gradient(135deg, #4F6AF6, #3D54D9)', boxShadow: '0 4px 14px rgba(79,106,246,0.4)' }}
           >
             {loading ? (
               <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
             ) : (
               <>
-                <LogIn size={18} />
+                <LogIn size={16} />
                 登录
               </>
             )}
           </button>
 
-          <div className="text-xs text-gray-400 text-center pt-2">
-            测试账号：zhangsan / 123456 &nbsp;|&nbsp; 管理员：admin / admin123
+          <div className="text-[11px] text-slate-400 text-center pt-1 leading-relaxed">
+            测试账号：zhangsan / 123456<br />
+            管理员：admin / admin123
           </div>
         </form>
       </div>
     </div>
-  )
-}
-
-function ClipboardIcon() {
-  return (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-      <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
-      <path d="m9 14 2 2 4-4" />
-    </svg>
   )
 }
