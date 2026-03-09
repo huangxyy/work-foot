@@ -1,0 +1,94 @@
+<view class="container">
+  <!-- 日期选择 -->
+  <view class="date-picker card">
+    <view class="date-arrow" bindtap="prevDay">◀</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="date-display">{{date}}</view>
+    </picker>
+    <view class="date-arrow" bindtap="nextDay">▶</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+
+  <block wx:elif="{{summary}}">
+    <!-- 统计卡片 -->
+    <view class="stats-row">
+      <view class="stat-card">
+        <text class="stat-value">{{summary.total_employees}}</text>
+        <text class="stat-label">总人数</text>
+      </view>
+      <view class="stat-card stat-green">
+        <text class="stat-value">{{summary.checked_in}}</text>
+        <text class="stat-label">已打卡</text>
+      </view>
+      <view class="stat-card stat-red">
+        <text class="stat-value">{{summary.not_checked_in}}</text>
+        <text class="stat-label">未打卡</text>
+      </view>
+    </view>
+
+    <!-- 员工列表 -->
+    <view class="card">
+      <view class="card-title">员工详情</view>
+      <view class="employee-list">
+        <view class="employee-item" wx:for="{{summary.details}}" wx:key="id">
+          <view class="emp-left">
+            <view class="emp-avatar {{item.checkin_id ? 'checked' : ''}}">
+              {{item.name[0]}}
+            </view>
+            <view class="emp-info">
+              <text class="emp-name">{{item.name}}</text>
+              <text class="emp-status">
+                {{item.checkin_id ? item.checkin_time : '未打卡'}}
+              </text>
+              <text class="emp-task" wx:if="{{item.task_desc}}">{{item.task_desc}}</text>
+            </view>
+          </view>
+          <view class="emp-right">
+            <view
+              class="view-btn"
+              wx:if="{{item.screenshot_count > 0}}"
+              catchtap="viewScreenshots"
+              data-checkin-id="{{item.checkin_id}}"
+              data-name="{{item.name}}"
+            >
+              🖼 {{item.screenshot_count}} 张
+            </view>
+            <text class="emp-check {{item.checkin_id ? 'yes' : 'no'}}">
+              {{item.checkin_id ? '✓' : '✗'}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 截图弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="closeModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">{{modalName}} 的截图</text>
+        <text class="modal-close" bindtap="closeModal">关闭</text>
+      </view>
+      <view class="modal-body">
+        <view class="loading" wx:if="{{screenshotLoading}}">加载中...</view>
+        <view wx:elif="{{modalScreenshots.length === 0}}" class="no-data">暂无截图</view>
+        <view class="modal-grid" wx:else>
+          <view class="modal-img-wrap" wx:for="{{modalScreenshots}}" wx:key="id">
+            <image
+              src="{{baseUrl}}/uploads/{{item.filename}}"
+              mode="aspectFill"
+              class="modal-img"
+              bindtap="previewModalImage"
+              data-url="{{baseUrl}}/uploads/{{item.filename}}"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <view class="back-btn" bindtap="goBack">← 返回打卡</view>
+</view>

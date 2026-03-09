@@ -1,0 +1,42 @@
+<view class="login-page">
+  <!-- Logo -->
+  <view class="logo-area">
+    <view class="logo-icon">
+      <image src="/images/logo.png" mode="aspectFit" class="logo-img" />
+    </view>
+    <text class="logo-title">每日打卡</text>
+    <text class="logo-subtitle">任务截图收集系统</text>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-card">
+    <view class="msg-error" wx:if="{{error}}">{{error}}</view>
+
+    <view class="form-group">
+      <text class="form-label">用户名</text>
+      <input
+        class="input-field"
+        placeholder="请输入用户名"
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">密码</text>
+      <input
+        class="input-field"
+        placeholder="请输入密码"
+        password="{{true}}"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <button class="btn-primary" bindtap="handleLogin" loading="{{loading}}" disabled="{{loading}}">
+      登录
+    </button>
+
+    <text class="test-hint">测试账号：zhangsan / 123456 | 管理员：admin / admin123</text>
+  </view>
+</view>

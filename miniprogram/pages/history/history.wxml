@@ -1,0 +1,62 @@
+<view class="container">
+  <view class="page-title">📅 打卡记录</view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:elif="{{checkins.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无打卡记录</text>
+  </view>
+
+  <!-- 记录列表 -->
+  <view wx:else>
+    <view class="record-item" wx:for="{{checkins}}" wx:key="id" bindtap="toggleExpand" data-date="{{item.date}}">
+      <view class="record-header">
+        <view class="record-left">
+          <view class="record-date-badge">
+            <text class="badge-day">{{item.date}}</text>
+          </view>
+          <view class="record-info">
+            <text class="record-time">{{item.checkin_time}}</text>
+            <text class="record-task" wx:if="{{item.task_desc}}">{{item.task_desc}}</text>
+          </view>
+        </view>
+        <view class="record-right">
+          <view class="screenshot-badge" wx:if="{{item.screenshot_count > 0}}">
+            <text>🖼 {{item.screenshot_count}}</text>
+          </view>
+          <text class="expand-arrow">{{expandedDate === item.date ? '▼' : '▶'}}</text>
+        </view>
+      </view>
+
+      <!-- 展开的截图 -->
+      <view class="record-screenshots" wx:if="{{expandedDate === item.date && expandedScreenshots.length > 0}}">
+        <view class="preview-grid">
+          <view class="preview-item" wx:for="{{expandedScreenshots}}" wx:for-item="s" wx:key="id">
+            <image
+              src="{{baseUrl}}/uploads/{{s.filename}}"
+              mode="aspectFill"
+              class="preview-img"
+              catchtap="previewImage"
+              data-url="{{baseUrl}}/uploads/{{s.filename}}"
+            />
+          </view>
+        </view>
+      </view>
+      <view class="record-screenshots" wx:elif="{{expandedDate === item.date && expandedScreenshots.length === 0}}">
+        <text class="no-screenshots">暂无截图</text>
+      </view>
+    </view>
+
+    <!-- 分页 -->
+    <view class="pagination" wx:if="{{totalPages > 1}}">
+      <view class="page-btn {{page <= 1 ? 'disabled' : ''}}" bindtap="prevPage">上一页</view>
+      <text class="page-info">{{page}} / {{totalPages}}</text>
+      <view class="page-btn {{page >= totalPages ? 'disabled' : ''}}" bindtap="nextPage">下一页</view>
+    </view>
+  </view>
+</view>

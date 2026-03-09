@@ -1,0 +1,262 @@
+/* 日期选择 */
+.date-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.date-arrow {
+  width: 70rpx;
+  height: 70rpx;
+  background: #f5f7fa;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.date-arrow:active {
+  background: #e5e7eb;
+}
+
+.date-display {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.loading {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 统计卡片 */
+.stats-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.stat-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.stat-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.stat-label {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.stat-green .stat-value {
+  color: #22C55E;
+}
+
+.stat-red .stat-value {
+  color: #EF4444;
+}
+
+/* 卡片标题 */
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+/* 员工列表 */
+.employee-list {
+  /* no gap needed, border handles spacing */
+}
+
+.employee-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.employee-item:last-child {
+  border-bottom: none;
+}
+
+.emp-left {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex: 1;
+}
+
+.emp-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.emp-avatar.checked {
+  background: #dcfce7;
+  color: #22C55E;
+}
+
+.emp-info {
+  flex: 1;
+}
+
+.emp-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.emp-status {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.emp-task {
+  display: block;
+  font-size: 22rpx;
+  color: #3B82F6;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 300rpx;
+}
+
+.emp-right {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.view-btn {
+  font-size: 22rpx;
+  background: #eff6ff;
+  color: #3B82F6;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.view-btn:active {
+  background: #dbeafe;
+}
+
+.emp-check {
+  font-size: 28rpx;
+}
+
+.emp-check.yes {
+  color: #22C55E;
+}
+
+.emp-check.no {
+  color: #ddd;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-content {
+  width: 100%;
+  max-height: 80vh;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.modal-close {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.modal-body {
+  padding: 30rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.modal-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.modal-img-wrap {
+  width: 310rpx;
+  height: 310rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.modal-img {
+  width: 100%;
+  height: 100%;
+}
+
+.no-data {
+  text-align: center;
+  color: #999;
+  padding: 60rpx 0;
+  font-size: 28rpx;
+}
+
+/* 返回按钮 */
+.back-btn {
+  text-align: center;
+  padding: 24rpx;
+  color: #3B82F6;
+  font-size: 28rpx;
+  margin-top: 10rpx;
+}

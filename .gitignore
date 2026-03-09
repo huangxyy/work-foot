@@ -1,0 +1,8 @@
+node_modules/
+frontend/dist/
+backend/uploads/
+backend/db/checkin.db
+backend/db/checkin.db-wal
+backend/db/checkin.db-shm
+.DS_Store
+*.log

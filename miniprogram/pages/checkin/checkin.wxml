@@ -1,0 +1,87 @@
+<view class="container">
+  <!-- 日期时间 -->
+  <view class="date-area">
+    <text class="date-text">{{dateStr}}</text>
+    <text class="time-text">{{timeStr}}</text>
+  </view>
+
+  <!-- 提示消息 -->
+  <view class="msg-success" wx:if="{{message}}">{{message}}</view>
+
+  <!-- 打卡按钮 -->
+  <view class="punch-area">
+    <view
+      class="punch-btn {{isCheckedIn ? 'punched' : ''}}"
+      bindtap="handlePunch"
+    >
+      <text class="punch-icon">{{isCheckedIn ? '✓' : '⏰'}}</text>
+      <text class="punch-label">{{isCheckedIn ? '已打卡' : '点击打卡'}}</text>
+      <text class="punch-time" wx:if="{{checkinTime}}">{{checkinTime}}</text>
+    </view>
+  </view>
+
+  <!-- 任务描述 -->
+  <view class="card">
+    <view class="card-title">📝 任务描述</view>
+    <textarea
+      class="task-input"
+      placeholder="请输入今日任务内容（灵活填写）"
+      value="{{taskDesc}}"
+      bindinput="onTaskInput"
+      bindblur="saveTaskDesc"
+      maxlength="500"
+      auto-height
+    />
+  </view>
+
+  <!-- 上传截图 -->
+  <view class="card">
+    <view class="card-title">📷 上传任务截图</view>
+
+    <!-- 已选图片预览 -->
+    <view class="preview-grid" wx:if="{{tempFiles.length > 0}}">
+      <view class="preview-item" wx:for="{{tempFiles}}" wx:key="index">
+        <image src="{{item}}" mode="aspectFill" class="preview-img" />
+        <view class="preview-remove" bindtap="removeTemp" data-index="{{index}}">×</view>
+      </view>
+    </view>
+
+    <view class="upload-actions">
+      <view class="choose-btn" bindtap="chooseImage">
+        <text class="choose-icon">+</text>
+        <text class="choose-text">选择图片</text>
+      </view>
+      <view
+        class="upload-btn"
+        wx:if="{{tempFiles.length > 0}}"
+        bindtap="handleUpload"
+      >
+        上传 ({{tempFiles.length}})
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日已上传 -->
+  <view class="card" wx:if="{{screenshots.length > 0}}">
+    <view class="card-title">今日已上传 ({{screenshots.length}} 张)</view>
+    <view class="preview-grid">
+      <view class="preview-item" wx:for="{{screenshots}}" wx:key="id">
+        <image
+          src="{{baseUrl}}/uploads/{{item.filename}}"
+          mode="aspectFill"
+          class="preview-img"
+          bindtap="previewImage"
+          data-url="{{baseUrl}}/uploads/{{item.filename}}"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理入口（仅管理员） -->
+  <view class="admin-entry" wx:if="{{isAdmin}}" bindtap="goAdmin">
+    <text>🔧 进入管理后台</text>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="handleLogout">退出登录</view>
+</view>
